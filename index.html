@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생활과 윤리: AI 윤리 수업 (16:9 순수 HTML)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        
+        body { 
+            margin: 0; 
+            overflow-x: hidden; 
+            background-color: #f1f5f9; 
+            font-family: 'Pretendard', sans-serif; 
+            letter-spacing: -0.03em;
+        }
+
+        /* 스크롤 스냅 설정 */
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide-section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            overflow: hidden;
+            background-color: #f1f5f9;
+        }
+
+        /* PPT 슬라이드 컨테이너: 16:9 비율 고정 및 반응형 스케일링 */
+        .ppt-container {
+            width: 95vw;
+            max-width: 1600px;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            font-size: 0.95vw; /* 화면 너비에 따른 폰트 크기 자동 조절 */
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* 화면이 가로로 더 길 때 높이 기준으로 크기 제한 */
+        @media (min-aspect-ratio: 16/9) {
+            .ppt-container {
+                width: auto;
+                height: 90vh;
+                font-size: 1.6vh;
+            }
+        }
+
+        .t-title { font-size: 5em; font-weight: 900; line-height: 1.1; color: #0f172a; }
+        .t-body { font-size: 1.8em; line-height: 1.5; color: #475569; }
+        
+        .slide-padding {
+            padding: 5% 8%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 4%;
+            right: 5%;
+            font-weight: 800;
+            color: #e2e8f0;
+            font-size: 1.6em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 슬라이드 1: 타이틀 -->
+    <section class="slide-section">
+        <div class="ppt-container">
+            <div class="absolute top-0 left-0 w-full h-[3%] bg-indigo-500"></div>
+            <div class="slide-padding justify-center items-center text-center">
+                <div class="mb-[3%] px-[2.5%] py-[0.6%] bg-indigo-50 text-indigo-600 rounded-full font-black text-[1.5em] tracking-[0.2em]">
+                    ETHICS FOR FUTURE
+                </div>
+                <h1 class="t-title mb-[4%]">
+                    인공지능과 윤리:<br>
+                    <span class="text-indigo-600">공존의 규칙</span>
+                </h1>
+                <p class="text-[2.2em] text-slate-400 mb-[6%] font-medium">2024학년도 생활과 윤리 프로젝트형 수업 자료</p>
+                <div class="flex items-center gap-[1.5em] text-slate-300 font-bold text-[1.6em]">
+                    <span>윤리 교육 전문가 과정</span>
+                    <div class="w-[0.5em] h-[0.5em] bg-slate-200 rounded-full"></div>
+                    <span>디지털 시민 역량 강화</span>
+                </div>
+            </div>
+            <div class="slide-number">01</div>
+        </div>
+    </section>
+
+    <!-- 슬라이드 2: 핵심 이슈 -->
+    <section class="slide-section">
+        <div class="ppt-container">
+            <div class="absolute top-0 left-0 w-full h-[1.5%] bg-indigo-500"></div>
+            <div class="slide-padding">
+                <div class="flex items-center gap-[1.5em] mb-[4%] border-b-[0.2em] border-slate-50 pb-[2%]">
+                    <div class="p-[1.2%] bg-indigo-500 rounded-2xl text-white shadow-lg shadow-indigo-100">
+                        <i data-lucide="layout" class="w-[3.2em] h-[3.2em]"></i>
+                    </div>
+                    <h2 class="text-[3.5em] font-black text-slate-900 uppercase tracking-tighter">01. Key Ethical Issues</h2>
+                </div>
+                <div class="grid grid-cols-3 gap-[2.5em] flex-grow">
+                    <!-- 카드 1 -->
+                    <div class="bg-slate-50/50 p-[10%] rounded-[2.5em] border-[0.15em] border-slate-100 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 group">
+                        <div>
+                            <div class="mb-[12%] text-amber-500 group-hover:scale-110 transition-transform"><i data-lucide="alert-circle" class="w-[3.5em] h-[3.5em]"></i></div>
+                            <h3 class="text-[2.3em] font-black mb-[8%] text-slate-800 leading-none">알고리즘 편향</h3>
+                            <p class="t-body">데이터에 숨겨진 편견이 사회적 불평등을 심화시키는 과정을 추적합니다.</p>
+                        </div>
+                        <div class="text-indigo-400 font-black text-[1.3em] mt-[10%]">#FAIRNESS</div>
+                    </div>
+                    <!-- 카드 2 -->
+                    <div class="bg-slate-50/50 p-[10%] rounded-[2.5em] border-[0.15em] border-slate-100 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 group">
+                        <div>
+                            <div class="mb-[12%] text-blue-500 group-hover:scale-110 transition-transform"><i data-lucide="scale" class="w-[3.5em] h-[3.5em]"></i></div>
+                            <h3 class="text-[2.3em] font-black mb-[8%] text-slate-800 leading-none">책임 소재</h3>
+                            <p class="t-body">자율주행 자동차 사고 시 누구에게 책임을 물어야 하는가에 대해 토론합니다.</p>
+                        </div>
+                        <div class="text-indigo-400 font-black text-[1.3em] mt-[10%]">#RESPONSIBILITY</div>
+                    </div>
+                    <!-- 카드 3 -->
+                    <div class="bg-slate-50/50 p-[10%] rounded-[2.5em] border-[0.15em] border-slate-100 flex flex-col justify-between transition-all duration-300 hover:bg-white hover:shadow-xl hover:-translate-y-2 group">
+                        <div>
+                            <div class="mb-[12%] text-emerald-500 group-hover:scale-110 transition-transform"><i data-lucide="eye-off" class="w-[3.5em] h-[3.5em]"></i></div>
+                            <h3 class="text-[2.3em] font-black mb-[8%] text-slate-800 leading-none">프라이버시</h3>
+                            <p class="t-body">감시 사회와 개인의 데이터 주권 사이의 갈등을 윤리적으로 분석합니다.</p>
+                        </div>
+                        <div class="text-indigo-400 font-black text-[1.3em] mt-[10%]">#PRIVACY</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">02</div>
+        </div>
+    </section>
+
+    <!-- 슬라이드 3: 프로젝트 미션 -->
+    <section class="slide-section">
+        <div class="ppt-container !border-0 shadow-xl">
+            <div class="flex h-full">
+                <div class="w-[58%] slide-padding justify-center bg-slate-900 text-white border-r border-white/10">
+                    <div class="inline-block w-fit bg-indigo-500 px-[1.5em] py-[0.5em] rounded-lg font-black text-[1.2em] mb-[4%] tracking-widest">FINAL PROJECT</div>
+                    <h3 class="t-title !text-white mb-[4%]">나만의 AI 윤리<br><span class="text-indigo-400">가이드라인</span></h3>
+                    <p class="t-body !text-slate-400 mb-[8%]">지능 정보 사회의 구성원으로서 우리가 반드시 지켜야 할 핵심 가치를 5가지 강령으로 선포하세요.</p>
+                    <div class="flex gap-[1.5em]">
+                        <div class="px-[1.8em] py-[0.8em] bg-indigo-500 rounded-xl font-bold text-[1.4em] shadow-lg shadow-indigo-500/20">기한: 12월 15일</div>
+                        <div class="px-[1.8em] py-[0.8em] bg-white/10 rounded-xl font-bold text-[1.4em] border border-white/10 text-slate-300">배점: 30점</div>
+                    </div>
+                </div>
+                <div class="w-[42%] slide-padding justify-center space-y-[1.8em] bg-white">
+                    <div class="flex items-center gap-[1.5em] p-[10%] bg-slate-50 rounded-[2rem] border border-slate-100 group">
+                        <div class="text-[2.8em] font-black text-indigo-500 group-hover:scale-110 transition-transform">01</div>
+                        <div class="text-[2em] font-bold text-slate-800">주제 사례 분석</div>
+                    </div>
+                    <div class="flex items-center gap-[1.5em] p-[10%] bg-slate-50 rounded-[2rem] border border-slate-100 group">
+                        <div class="text-[2.8em] font-black text-indigo-500 group-hover:scale-110 transition-transform">02</div>
+                        <div class="text-[2em] font-bold text-slate-800">윤리 원칙 수립</div>
+                    </div>
+                    <div class="flex items-center gap-[1.5em] p-[10%] bg-slate-50 rounded-[2rem] border border-slate-100 group">
+                        <div class="text-[2.8em] font-black text-indigo-500 group-hover:scale-110 transition-transform">03</div>
+                        <div class="text-[2em] font-bold text-slate-800">포스터 제작</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number text-white/10">03</div>
+        </div>
+    </section>
+
+    <!-- 슬라이드 4: Q&A -->
+    <section class="slide-section">
+        <div class="ppt-container">
+            <div class="absolute top-0 left-0 w-full h-[1.5%] bg-indigo-500"></div>
+            <div class="flex h-full px-[8%] items-center gap-[10%]">
+                <div class="w-1/2">
+                   <div class="w-[12em] h-[12em] bg-indigo-50 rounded-[3rem] flex items-center justify-center mb-[5%] animate-float">
+                      <i data-lucide="help-circle" class="w-[6em] h-[6em] text-indigo-500"></i>
+                   </div>
+                   <h2 class="t-title mb-[4%] text-indigo-600 text-[6em]">Q&A</h2>
+                   <p class="text-[2.5em] font-bold text-slate-800 leading-tight">
+                     궁금한 점이 있나요?<br>
+                     <span class="text-slate-400 font-medium">자유롭게 의견을 나누어 봅시다.</span>
+                   </p>
+                </div>
+                <div class="w-1/2 flex flex-col gap-[2em]">
+                   <div class="p-[8%] bg-indigo-50/50 rounded-2xl border-l-[0.5em] border-indigo-500 shadow-sm">
+                      <span class="text-[1.8em] font-bold text-slate-700">알고리즘의 공정성</span>
+                   </div>
+                   <div class="p-[8%] bg-indigo-50/50 rounded-2xl border-l-[0.5em] border-indigo-500 shadow-sm">
+                      <span class="text-[1.8em] font-bold text-slate-700">미래 사회의 변화</span>
+                   </div>
+                   <div class="p-[8%] bg-indigo-50/50 rounded-2xl border-l-[0.5em] border-indigo-500 shadow-sm">
+                      <span class="text-[1.8em] font-bold text-slate-700">인간의 고유한 가치</span>
+                   </div>
+                </div>
+            </div>
+            <div class="slide-number">04</div>
+        </div>
+    </section>
+
+    <!-- 슬라이드 5: 마무리 -->
+    <section class="slide-section">
+        <div class="ppt-container !bg-white !border-0 justify-center items-center text-center">
+            <div class="slide-padding items-center justify-center relative z-10">
+                <div class="w-[10em] h-[10em] bg-indigo-50 rounded-full flex items-center justify-center mb-[5%]">
+                    <i data-lucide="sparkles" class="w-[5em] h-[5em] text-indigo-500"></i>
+                </div>
+                <h2 class="t-title leading-tight mb-[6%]">"기술은 도구일 뿐이며,<br>방향을 정하는 것은 우리의 마음입니다."</h2>
+                <div class="w-[12em] h-[0.4em] bg-indigo-100 rounded-full mb-[4%]"></div>
+                <p class="text-[2.2em] font-bold tracking-[0.5em] uppercase text-indigo-400">AI Ethics Workshop 2024</p>
+            </div>
+            <i data-lucide="brain" class="absolute -bottom-[10%] -right-[5%] w-[35vw] h-[35vw] text-slate-50 -z-0"></i>
+            <div class="slide-number">05</div>
+        </div>
+    </section>
+
+    <!-- 가이드 오버레이 -->
+    <div class="fixed bottom-6 right-6 flex items-center gap-4 bg-white/80 backdrop-blur-md px-6 py-3 rounded-full text-slate-500 text-sm font-bold z-50 shadow-lg border border-slate-100">
+        <i data-lucide="mouse-pointer-2" class="w-4 h-4 text-indigo-500"></i>
+        <span>스크롤하여 슬라이드 이동 (순수 HTML 버전)</span>
+    </div>
+
+    <script>
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+    </script>
+</body>
+</html>
